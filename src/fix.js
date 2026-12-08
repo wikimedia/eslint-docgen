@@ -81,10 +81,19 @@ function getFlatConfig( config, testerConfig ) {
 			config.parser;
 	}
 	// The RuleTester config may include rules which aren't loaded here,
-	// e.g. "rule-tester/validate-ast", and rules aren't needed for fixing.
+	// e.g. "rule-tester/validate-ast". Keep only core rules, as the RuleTester
+	// config can change them, e.g. to turn off no-var.
 	const testerConfigs = [].concat( testerConfig || [] ).map( ( testerConfigItem ) => {
 		const copy = Object.assign( {}, testerConfigItem );
-		delete copy.rules;
+		if ( copy.rules ) {
+			const coreRules = {};
+			Object.keys( copy.rules ).forEach( ( ruleName ) => {
+				if ( builtinRules.has( ruleName ) ) {
+					coreRules[ ruleName ] = copy.rules[ ruleName ];
+				}
+			} );
+			copy.rules = coreRules;
+		}
 		return copy;
 	} );
 	return [ baseConfig, ...testerConfigs ];

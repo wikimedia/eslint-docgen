@@ -350,7 +350,7 @@ describe( 'buildDocsFromTests', () => {
 			expected: 'cases/config-comments.md'
 		},
 		{
-			description: 'fix-code-examples.md: Statement endings when fixing examples',
+			description: 'fix-code-examples.md: Statement endings and RuleTester core rules when fixing examples',
 			tests: {
 				valid: [
 					'function foo() {}',
@@ -364,6 +364,10 @@ describe( 'buildDocsFromTests', () => {
 					'qux()'
 				]
 			},
+			// The plugin config enables quotes, the RuleTester config turns it off
+			testerConfig: isFlatRuleTester ?
+				{ languageOptions: { ecmaVersion: 2019 }, rules: { quotes: 'off' } } :
+				{ parserOptions: { ecmaVersion: 2019 }, rules: { quotes: 'off' } },
 			messages: [ noDesc ],
 			expected: 'cases/fix-code-examples.md'
 		},
