@@ -1,5 +1,12 @@
 # eslint-docgen release history
 
+## v0.9.0
+* Breaking change: Drop support for Node 20
+* Fix: Lint and fix each code example separately (#159)
+* Fix: Keep core rules from the RuleTester config with flat config (#160)
+* build: Upgrade eslint-config-wikimedia to 0.33.1 and ESLint to 9 (#155)
+* build: Upgrade dependencies (#157)
+
 ## v0.8.1
 * Support flat configs exported by plugins
 * Support ESLint 9
