@@ -1,8 +1,8 @@
 'use strict';
 
-const pkgDir = require( 'pkg-dir' );
+const { packageDirectorySync } = require( 'pkg-dir' );
 const path = require( 'upath' );
-const dir = pkgDir.sync();
+const dir = packageDirectorySync();
 
 function packagePath( p ) {
 	return path.join( dir, p );
