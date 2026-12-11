@@ -3,7 +3,6 @@
 	"rules": {
 		"indent": [ "error", 4 ],
 		"no-console": "error",
-		"no-extra-semi": "error",
 		"semi": "error",
 		"quotes": [ "error", "single" ],
 		"some-plugin-rule": "error",

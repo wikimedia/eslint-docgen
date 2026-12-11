@@ -132,18 +132,29 @@ function getEslintrcConfig( config, testerConfig ) {
 }
 
 /**
- * Lint and fix some code
+ * Get a linter config for the plugin's config and the RuleTester config
+ *
+ * @param {Object|Object[]} testerConfig RuleTester config
+ * @return {Promise<Object|Object[]>} Flat config array, or eslintrc config
+ */
+async function getLinterConfig( testerConfig ) {
+	const config = await getConfig();
+	return isFlatRuleTester ?
+		getFlatConfig( config, testerConfig ) :
+		getEslintrcConfig( config, testerConfig );
+}
+
+/**
+ * Lint and fix some code with a linter config
  *
  * @param {string} code Code
- * @param {Object|Object[]} testerConfig RuleTester config
+ * @param {Object|Object[]} linterConfig Linter config, from #getLinterConfig
  * @return {string} Fixed code
  */
-async function lintFix( code, testerConfig ) {
-	const config = await getConfig();
-
+function lintFixWithConfig( code, linterConfig ) {
 	const result = isFlatRuleTester ?
-		linter.verifyAndFix( code, getFlatConfig( config, testerConfig ), { filename: 'example.js' } ) :
-		linter.verifyAndFix( code, getEslintrcConfig( config, testerConfig ) );
+		linter.verifyAndFix( code, linterConfig, { filename: 'example.js' } ) :
+		linter.verifyAndFix( code, linterConfig );
 
 	const err = result.messages.find( ( message ) => message.fatal );
 	// TODO
@@ -156,20 +167,28 @@ async function lintFix( code, testerConfig ) {
 }
 
 /**
+ * Lint and fix some code
+ *
+ * @param {string} code Code
+ * @param {Object|Object[]} testerConfig RuleTester config
+ * @return {Promise<string>} Fixed code
+ */
+async function lintFix( code, testerConfig ) {
+	return lintFixWithConfig( code, await getLinterConfig( testerConfig ) );
+}
+
+/**
  * Lint and fix a collection of code snippets
  *
- * Concatenates the code snippets into one code block to improve performance
+ * Lints each snippet separately, but gets the config only once.
  *
  * @param {string[]} codeList Code list
  * @param {Object|Object[]} testerConfig RuleTester config
- * @return {string[]} Fixed code list
+ * @return {Promise<string[]>} Fixed code list
  */
 async function batchLintFix( codeList, testerConfig ) {
-	const separator = '\n/* - */\n';
-	const codeBlock = codeList.join( ';' + separator );
-	// Add an extra semicolon to avoid syntax error
-	const fixed = await lintFix( codeBlock, testerConfig );
-	return fixed.split( separator ).map( ( code ) => code.trim() );
+	const linterConfig = await getLinterConfig( testerConfig );
+	return codeList.map( ( code ) => lintFixWithConfig( code, linterConfig ).trim() );
 }
 
 module.exports = {

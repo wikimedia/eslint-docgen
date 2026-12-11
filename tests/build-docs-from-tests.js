@@ -350,6 +350,24 @@ describe( 'buildDocsFromTests', () => {
 			expected: 'cases/config-comments.md'
 		},
 		{
+			description: 'fix-code-examples.md: Statement endings when fixing examples',
+			tests: {
+				valid: [
+					'function foo() {}',
+					'bar();',
+					'var x = "1"',
+					'baz()'
+				],
+				invalid: [
+					'if ( a ) {}',
+					'var y = "2";',
+					'qux()'
+				]
+			},
+			messages: [ noDesc ],
+			expected: 'cases/fix-code-examples.md'
+		},
+		{
 			description: 'not-fixable.md: Rule not fixable, only docLink',
 			tests: {
 				valid: [],
