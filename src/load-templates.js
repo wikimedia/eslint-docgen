@@ -32,13 +32,13 @@ function loadTemplates( dirPaths ) {
 	const hasOwn = Object.prototype.hasOwnProperty;
 
 	function compile( string, filename ) {
-		const compiled = ejs.compile( string, { client: true } );
-		return ( data ) => compiled( data, null, ( template, includeData ) => {
-			const mergedData = Object.assign( {}, data, includeData );
-			if ( !hasOwn.call( templateStrings, template ) ) {
-				throw new Error( 'Template `' + template + '` not found in template `' + filename + '`' );
+		return ejs.compile( string, {
+			includer: ( template ) => {
+				if ( !hasOwn.call( templateStrings, template ) ) {
+					throw new Error( 'Template `' + template + '` not found in template `' + filename + '`' );
+				}
+				return { template: templateStrings[ template ] };
 			}
-			return globalTemplates[ template ]( mergedData );
 		} );
 	}
 

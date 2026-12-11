@@ -2,7 +2,6 @@
 
 const fs = require( 'fs' );
 const packagePath = require( './package-path' );
-const importFresh = require( 'import-fresh' );
 const validateConfig = require( './validate-config' );
 const formatter = require( './formatter' );
 
@@ -27,7 +26,10 @@ function getConfig() {
 
 		// eslint-disable-next-line security/detect-non-literal-fs-filename
 		if ( fs.existsSync( configPath ) ) {
-			config = importFresh( configPath );
+			// Load the file again on each call
+			delete require.cache[ require.resolve( configPath ) ];
+			// eslint-disable-next-line security/detect-non-literal-require
+			config = require( configPath );
 			return true;
 		}
 		return false;

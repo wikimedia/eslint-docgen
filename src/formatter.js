@@ -1,6 +1,6 @@
 'use strict';
 
-const chalk = require( 'chalk' );
+const chalk = require( 'chalk' ).default;
 
 /**
  * Add a dim "label" suffix
