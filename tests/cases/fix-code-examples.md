@@ -7,7 +7,7 @@
 ❌ Examples of **incorrect** code:
 ```js
 if ( a ) {}
-var y = '2';
+var y = "2";
 qux();
 ```
 
@@ -15,7 +15,7 @@ qux();
 ```js
 function foo() {}
 bar();
-var x = '1';
+var x = "1";
 baz();
 ```
 
