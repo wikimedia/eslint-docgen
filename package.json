@@ -23,7 +23,7 @@
 		"report": "c8 report --reporter=html"
 	},
 	"engines": {
-		"node": ">=20.0.0"
+		"node": ">=22.12.0"
 	},
 	"dependencies": {
 		"chalk": "^4.1.2",
