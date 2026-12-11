@@ -42,8 +42,8 @@
 	},
 	"devDependencies": {
 		"c8": "^12.0.0",
-		"eslint": "^8.57.1",
-		"eslint-config-wikimedia": "^0.32.3",
+		"eslint": "^9.39.1",
+		"eslint-config-wikimedia": "^0.33.1",
 		"mocha": "^12.0.3"
 	}
 }
